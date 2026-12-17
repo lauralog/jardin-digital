@@ -1,0 +1,70 @@
+@use 'tailwindcss';
+// imports
+@use './tokens/variables';
+@use './tokens/mixins';
+@use './tokens/themeDark';
+// @use './tokens/lightTheme';
+// @use './tokens/darkTheme';
+// @use './tokens/divider';
+
+@use './base';
+
+// Fuentes
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+  // border: 1px solid salmon;
+  @apply box-border;
+  &:focus {
+    @apply outline-2 outline-primary outline-offset-2;
+  }
+}
+
+body {
+  @apply mx-auto h-[100dvh] w-full;
+  @apply flex;
+  @apply bg-backg text-foreg;
+  @apply font-main text-[16px];
+}
+
+// Orden de prioridad de capas de Tailwind: @layer theme -> base -> components -> utilities;
+
+// me voy a ceñir a estas capas ya que quiero poder añadir estilos al usar componentes y que estos tengan prioridad
+
+@layer base {
+  // TIPOGRAPHY
+  h1,
+  .display {
+    @apply text-4xl font-bold;
+  }
+  h2,
+  .h1 {
+    @apply text-3xl font-semibold;
+  }
+  h3,
+  .h2 {
+    @apply text-2xl font-semibold;
+  }
+  h4,
+  .h3 {
+    @apply text-xl font-semibold;
+  }
+  h5,
+  .h4 {
+    @apply text-lg font-semibold;
+  }
+  p {
+    @apply text-md font-regular;
+  }
+  small {
+    @apply text-sm font-regular;
+  }
+  button {
+    @apply text-md font-medium;
+    @apply text-nowrap;
+  }
+
+  input {
+    @apply cursor-pointer;
+  }
+}

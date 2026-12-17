@@ -1,0 +1,131 @@
+:root {
+  --headerH: 44px;
+  //   Neutral colors
+  --white: #ffffff;
+  --grey-50: #f9f8f7;
+  --grey-100: #e1e1e0;
+  --grey-200: #bfbdb9;
+  --grey-300: #a19e99;
+  --grey-400: #8e8b86;
+  --grey-500: #7d7a75;
+  --grey-600: #5f5e59;
+  --grey-700: #55534e;
+  --grey-800: #41403d;
+  --grey-900: #2c2c2b;
+  --grey-950: #202020;
+  --black: #171717;
+
+  --yellow: #ffc766;
+  --yellow-hover: #c99435;
+  --blue: #3083de;
+  --blue-hover: #2877cc;
+  --red: #e16358;
+  --red-hover: #d9392d;
+}
+
+// icon-primary: #383836
+// icon-tertiary: #ada9a3
+
+// Tema por defecto (modo claro)
+@theme {
+  /* COLORES ---------------------------------------------------------------------*/
+  /* Variables de color (--color-*) */
+
+  --color-backg: var(--white);
+  --color-sf1: var(--grey-50);
+  --color-sf2: var(--grey-100);
+
+  --color-foreg: var(--grey-900);
+  --color-fg1: var(--grey-600);
+  --color-fg2: var(--grey-500);
+  --color-fg3: var(--grey-400);
+  --color-fg4: var(--grey-300);
+
+  --color-border: var(--grey-900);
+
+  --color-primary: var(--blue);
+  --color-primary-hover: var(--blue-hover);
+
+  --color-danger: var(--red);
+  --color-danger-hover: var(--red-hover);
+
+  /* UNIDADES --------------------------------------------------------------------*/
+  /* Variables de border-radius (--radius-*) */
+  --radius-xl: 24px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-xs: 4px;
+
+  /* Variables de espaciado (--spacing-*) esto es el equivalente a definir unidades numéricas en tailwind 
+    a mí­ esto me gusta hacerlo en nuemritos, mientras que el radius quizÃ¡s tiene más sentido hacerlo de manera semÃ¡ntica (sm, md. lg...)
+  */
+  // --spacing-1: 2px;
+  // --spacing-2: 4px;
+
+  /* TEXTO Y TIPOGRAFÍA ----------------------------------------------------------*/
+  /* Variables de font-family (--font-*) */
+  --font-main: 'Manrope', system-ui, sans-serif;
+
+  /* Variables de font-size (--text-*) con su leading asociado*/
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-xs--line-height: 1.5;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.2;
+  --text-md: 16px;
+  --text-md--line-height: 1.5;
+  --text-lg: 18px;
+  --text-lg--line-height: 1.3;
+  --text-xl: 20px;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 1.3;
+  --text-4xl: 40px;
+  --text-4xl--line-height: 1.2;
+
+  /* Variables de line-height (--leading-*) */
+  //   --leading-xl: 40px;
+
+  /* Variables de font-weight (--font-weight-*) */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* BREAKPOINTS -----------------------------------------------------------------*/
+  /* Variables de width para usar como breakpoints para hacer el responsive (--breakpoint-*) */
+  --breakpoint-sm: 480px; // for mobile
+  --breakpoint-md: 768px; // for tablets
+  --breakpoint-lg: 1024px; // for desktop
+  --breakpoint-content-width: 1126px;
+  --breakpoint-wide: 1440px;
+
+  /* SOMBRAS / ELEVACIONES -------------------------------------------------------*/
+  /* Variables de box-shadow (--shadow-*) */
+  --shadow-sm: 0 4px 4px rgb(0 0 0 / 0.08);
+  --shadow-card: 0 4px 20px rgb(0 0 0 / 0.16);
+
+  /* OPACIDAD --------------------------------------------------------------------*/
+  /* Variables de opacity (--opacity-*) */
+  --opacity-5: 5%;
+  --opacity-25: 25%;
+  --opacity-75: 75%;
+
+  /* ANIMACIONES / TRANSICIONES -----------------------------------------------------------*/
+  /* Variables para definir curvas de animaciÃ³n de ease (--ease-*) */
+  --ease-custom: cubic-bezier(0.5, 0.9, 0.3, 0.9);
+  --ease-smooth: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  /* Variables para definir la duraciÃ³n de una animaciÃ³n (--duration-*) */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+
+  /* PROPORCIONES -----------------------------------------------------------*/
+  /* Variables para definir aspect-ratio (--aspect-ratio-*) */
+  --aspect-old-tv: 4/3;
+}
