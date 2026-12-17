@@ -1,3 +1,31 @@
+# Jardín digital
+
+## Stack
+
+- **React 19** + **Vite 8** (JavaScript)
+- **Tailwind CSS 4** (vía PostCSS) + **Sass**
+- **GSAP** para las animaciones
+- **ESLint**
+
+## Arquitectura
+
+SPA de una sola página, sin router. `App.jsx` carga los estilos globales y renderiza la página dentro de `Layout`.
+
+```
+src/
+├── main.jsx      # Punto de entrada
+├── App.jsx       # Componente raíz
+├── components/   # Componentes compartidos (Layout)
+├── pages/        # Páginas (Home)
+├── assets/       # Recursos estáticos
+└── styles/       # Estilos globales
+    └── tokens/   # Variables de diseño, tema oscuro y mixins
+```
+
+El alias `@/` actúa como nombre general de las rutas y apunta a `src/`.
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
