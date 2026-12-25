@@ -5,6 +5,7 @@
 - **React 19** + **Vite 8** (JavaScript)
 - **Tailwind CSS 4** (vía PostCSS) + **Sass**
 - **GSAP** para las animaciones
+- **Tone.js** para el sonido
 - **ESLint**
 
 ## Arquitectura
