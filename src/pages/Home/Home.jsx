@@ -1,8 +1,12 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import * as Tone from 'tone';
 
 gsap.registerPlugin(useGSAP);
+
+// Sintetizador sencillo conectado a los altavoces
+const synth = new Tone.Synth().toDestination();
 
 function Home() {
   const container = useRef(null);
@@ -19,8 +23,11 @@ function Home() {
     { scope: container },
   );
 
-  const handleClick = contextSafe(() => {
+  const handleClick = contextSafe(async () => {
     gsap.to('.flor', { rotation: '+=360', duration: 1 });
+    // El navegador solo deja arrancar el audio tras un clic del usuario
+    await Tone.start();
+    synth.triggerAttackRelease('C4', '8n');
   });
 
   return (
