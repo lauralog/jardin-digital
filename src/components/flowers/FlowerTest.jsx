@@ -1,8 +1,86 @@
-import './flowerTest.scss';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+
+import './FlowerTest.scss';
+
+gsap.registerPlugin(useGSAP);
+
+// LEAVES ANIMATIONS
+// Punto donde cada hoja se une al tallo, en coordenadas del viewBox (mismo orden que en el SVG)
+const LEAF_ORIGINS = ['189 244', '189 244', '189 380', '189 380'];
+
+// Las hojas izquierdas y derechas giran en sentido contrario, para que suban y bajen a la vez
+const leafRotation = (degrees) => (index) => (index % 2 === 0 ? degrees : -degrees);
+
+// Se llaman dentro de useGSAP, así que '.hoja' respeta el scope sin necesitar contextSafe
+const leavesAnimations = () => {
+  // Se balancean unos grados arriba y abajo, en bucle, sobre su unión con el tallo
+  const animateRotateLeaves = () => {
+    gsap
+      .timeline({
+        defaults: { ease: 'sine.inOut', svgOrigin: (index) => LEAF_ORIGINS[index] },
+      })
+      .to('.hoja', { rotation: leafRotation(5), duration: 1 })
+      .to('.hoja', { rotation: leafRotation(-5), duration: 2, repeat: -1, yoyo: true });
+  };
+
+  return { animateRotateLeaves };
+};
+
+// FLOWERS ANIMATIONS
+// Se llaman desde eventos (hover), así que necesitan contextSafe para respetar el scope
+const flowersAnimations = (contextSafe) => {
+  // Todas las flores laten a la vez entre scale 1.5 y 1, en bucle
+  const animateScaleFlowers = contextSafe(() => {
+    gsap
+      .timeline({ defaults: { duration: 1, ease: 'sine.inOut', transformOrigin: '50% 50%' } })
+      // Crecen desde el tamaño que tengan ahora; overwrite cancela la animación anterior
+      .to('.flor', { scale: 1.5, overwrite: true })
+      // Bucle infinito; yoyo hace que vuelva hacia atrás en vez de saltar al inicio
+      .to('.flor', { scale: 1, repeat: -1, yoyo: true });
+  });
+
+  // Se para el bucle y vuelven suavemente a su tamaño normal
+  const resetScaleFlowers = contextSafe(() => {
+    gsap.to('.flor', { scale: 1, duration: 0.4, ease: 'sine.out', overwrite: true });
+  });
+
+  return { animateScaleFlowers, resetScaleFlowers };
+};
 
 const FlowerTest = () => {
+  const container = useRef(null);
+
+  const { animateRotateLeaves } = leavesAnimations();
+
+  // Animaciones que están siempre activas, desde que aparece el componente
+  const { contextSafe } = useGSAP(
+    () => {
+      animateRotateLeaves();
+    },
+    { scope: container },
+  );
+
+  const { animateScaleFlowers, resetScaleFlowers } = flowersAnimations(contextSafe);
+
+  // HOVER HANDLERS
+  // Aquí se llaman todas las animaciones que empiezan al entrar el ratón
+  const handleMouseEnter = () => {
+    animateScaleFlowers();
+  };
+  const handleMouseLeave = () => {
+    resetScaleFlowers();
+  };
+
   return (
-    <svg className="flowerTest" viewBox="0 0 378 400">
+    <svg
+      ref={container}
+      className="flowerTest"
+      viewBox="0 0 378 400"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
       <g id="hojas" fill="#627D28" stroke="#284609" strokeWidth="4">
         <g className="hoja" id="hoja-1">
           <path stroke="none" d="M189 244 Q99 206 54 180 A36 36 0 1 1 98 123 Q130 154 189 244Z" />
