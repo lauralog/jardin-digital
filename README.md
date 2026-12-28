@@ -23,7 +23,7 @@ src/
     └── tokens/   # Variables de diseño, tema oscuro y mixins
 ```
 
-El alias `@/` actúa como nombre general de las rutas y apunta a `src/`.
+El alias `@/` definido en jsconfig.json actúa como nombre general de las rutas y apunta a `src/`.
 
 ---
 
