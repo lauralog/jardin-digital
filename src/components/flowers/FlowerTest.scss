@@ -1,0 +1,7 @@
+@use '../../styles/main.scss';
+
+@layer components {
+  .flowerTest {
+    @apply h-40 w-auto;
+  }
+}

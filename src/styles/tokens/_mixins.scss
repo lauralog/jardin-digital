@@ -1,0 +1,8 @@
+@use 'variables' as *;
+
+// Estilos a partir de un ancho mínimo: @include from($breakpoint-md) { ... }
+@mixin from($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
