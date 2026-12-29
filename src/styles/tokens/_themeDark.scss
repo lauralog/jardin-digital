@@ -16,4 +16,24 @@
 
   --color-primary: var(--blue);
   --color-danger: var(--red);
+
+  /* -----------------------------------------------------
+   Paletas flores
+  ----------------------------------------------------- */
+
+  --jonico-primary: var(--green-600); // Hojas (Figma)
+  --jonico-secondary: var(--orange-600); // Tallo (Figma)
+  --jonico-accent: var(--amber-300); // Acento (Figma)
+
+  --mixolidio-primary: var(--blue-600); // Hojas (Figma)
+  --mixolidio-secondary: var(--orange-400); // Tallo (Figma)
+  --mixolidio-accent: var(--lime-300); // Acento (Figma)
+
+  --frigio-primary: var(--pink-700); // Hojas (Figma)
+  --frigio-secondary: var(--teal-500); // Tallo (Figma)
+  --frigio-accent: var(--pink-300); // Acento (Figma)
+
+  --eolio-primary: var(--violet-500); // Hojas (Figma)
+  --eolio-secondary: var(--blue-500); // Tallo (Figma)
+  --eolio-accent: var(--yellow-300); // Acento (Figma)
 }
