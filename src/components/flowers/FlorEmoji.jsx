@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import * as Tone from 'tone';
+import acordes from '@/utils/acordes';
 
 gsap.registerPlugin(useGSAP);
 
@@ -19,6 +20,7 @@ const FlorEmoji = () => {
     // El navegador solo deja arrancar el audio tras un clic del usuario
     await Tone.start();
     synth.triggerAttackRelease('C6', '8n');
+    acordes();
   });
 
   return (
