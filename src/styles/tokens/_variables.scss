@@ -21,6 +21,126 @@
   --blue-hover: #2877cc;
   --red: #e16358;
   --red-hover: #d9392d;
+
+  /* -----------------------------------------------------
+   COLOR LIB
+  ----------------------------------------------------- */
+  // Lima
+  --lime-50: #f7feee;
+  --lime-100: #eefedb;
+  --lime-200: #dcf9b4;
+  --lime-300: #baf448;
+  --lime-400: #9ed134;
+  --lime-500: #83b022;
+  --lime-600: #6a8f19;
+  --lime-700: #557218;
+  --lime-800: #435a17;
+  --lime-900: #344515;
+  --lime-950: #1e280b;
+
+  // Verde
+  --green-50: #effbed;
+  --green-100: #daf5d6;
+  --green-200: #b8ecb2;
+  --green-300: #85df7b;
+  --green-400: #36c827;
+  --green-500: #24a716;
+  --green-600: #1b860f;
+  --green-700: #175d0f;
+  --green-800: #164d10;
+  --green-900: #164111;
+  --green-950: #0e2c0b;
+
+  // Turquesa
+  --teal-50: #e7fcfa;
+  --teal-100: #c7f8f3;
+  --teal-200: #8cf0e8;
+  --teal-300: #34e0d7;
+  --teal-400: #1ebfb7;
+  --teal-500: #049f98;
+  --teal-600: #007f79;
+  --teal-700: #096762;
+  --teal-800: #0f534f;
+  --teal-900: #12433f;
+  --teal-950: #0b2a28;
+
+  // Amarillo
+  --yellow-50: #fbfdec;
+  --yellow-100: #f8fcd5;
+  --yellow-200: #eff5aa;
+  --yellow-300: #e3ea18;
+  --yellow-400: #c2c800;
+  --yellow-500: #a3a800;
+  --yellow-600: #848800;
+  --yellow-700: #696d00;
+  --yellow-800: #535507;
+  --yellow-900: #3f420d;
+  --yellow-950: #252607;
+
+  // Ambar
+  --amber-50: #fffbef;
+  --amber-100: #fef7df;
+  --amber-200: #feecb5;
+  --amber-300: #ffda5f;
+  --amber-400: #e2b900;
+  --amber-500: #be9a00;
+  --amber-600: #9a7d00;
+  --amber-700: #7c6400;
+  --amber-800: #614e04;
+  --amber-900: #4b3d0b;
+  --amber-950: #2c2306;
+
+  // Naranja
+  --orange-50: #fef5f1;
+  --orange-100: #fde6dd;
+  --orange-200: #fdd0bd;
+  --orange-300: #fdaf8e;
+  --orange-400: #ff7a3d;
+  --orange-500: #fc5900;
+  --orange-600: #ea4600;
+  --orange-700: #ba390a;
+  --orange-800: #902f0f;
+  --orange-900: #6c2610;
+  --orange-950: #3f1508;
+
+  // Azul
+  --blue-50: #f4f7fd;
+  --blue-100: #e5ebf9;
+  --blue-200: #cdd8f5;
+  --blue-300: #acbff1;
+  --blue-400: #829eec;
+  --blue-500: #577ae9;
+  --blue-600: #2b4ae5;
+  --blue-700: #263cc9;
+  --blue-800: #1f33a2;
+  --blue-900: #1a2c83;
+  --blue-950: #0f1c55;
+
+  // Rosa
+  --pink-50: #fef3f8;
+  --pink-100: #fee4f0;
+  --pink-200: #fecbe3;
+  --pink-300: #ffa6d2;
+  --pink-400: #ff73b8;
+  --pink-500: #ff179a;
+  --pink-600: #d70f78;
+  --pink-700: #b01b5d;
+  --pink-800: #861547;
+  --pink-900: #691638;
+  --pink-950: #420d22;
+
+  // Violeta
+  --violet-50: #f7f5fd;
+  --violet-100: #e9e3fb;
+  --violet-200: #d5caf8;
+  --violet-300: #bea8f6;
+  --violet-400: #a278f5;
+  --violet-500: #8a38f6;
+  --violet-600: #751cd8;
+  --violet-700: #601bb2;
+  --violet-800: #4f1b92;
+  --violet-900: #411b77;
+  --violet-950: #2b1250;
 }
 
 // icon-primary: #383836
@@ -48,6 +168,29 @@
 
   --color-danger: var(--red);
   --color-danger-hover: var(--red-hover);
+
+  /* -----------------------------------------------------
+   Paletas flores
+  ----------------------------------------------------- */
+  // Jónico
+  --jonico-primary: var(--green-700); // Hojas (Figma)
+  --jonico-secondary: var(--orange-600); // Tallo (Figma)
+  --jonico-accent: var(--amber-300); // Acento (Figma)
+
+  // Mixolidio
+  --mixolidio-primary: var(--blue-700); // Hojas (Figma)
+  --mixolidio-secondary: var(--orange-400); // Tallo (Figma)
+  --mixolidio-accent: var(--lime-300); // Acento (Figma)
+
+  // Frigio
+  --frigio-primary: var(--pink-800); // Hojas (Figma)
+  --frigio-secondary: var(--teal-600); // Tallo (Figma)
+  --frigio-accent: var(--pink-300); // Acento (Figma)
+
+  // Eolio
+  --eolio-primary: var(--violet-500); // Hojas (Figma)
+  --eolio-secondary: var(--blue-700); // Tallo (Figma)
+  --eolio-accent: var(--yellow-300); // Acento (Figma)
 
   /* UNIDADES --------------------------------------------------------------------*/
   /* Variables de border-radius (--radius-*) */
