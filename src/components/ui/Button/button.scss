@@ -1,0 +1,139 @@
+@use '../../../styles/main.scss';
+
+@layer components {
+  .button {
+    // Variables del comp para gestionar color y su aplicación independientemente
+    --button-color: var(--color-foreg);
+    --button-color-hover: var(--color-foreg);
+    --text-color: var(--color-backg);
+    // --button-color: var(--foreg);
+    // --button-border-color: var(--foreg);
+    @apply py-0 px-2 w-fit;
+    @apply flex items-center justify-center gap-1;
+    @apply rounded-md border-2;
+    @apply text-lg min-h-fit;
+    @apply cursor-pointer;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+
+    .icon {
+      @apply flex items-center justify-center;
+    }
+
+    &:hover {
+      @apply bg-[var(--button-color)]/30;
+    }
+
+    &:active {
+      @apply scale-[.97];
+    }
+
+    // Variants
+    &--primary {
+      --button-color: var(--color-primary);
+      --button-color-hover: var(--color-primary-hover);
+      @apply text-white;
+    }
+    &--secondary {
+      --button-color: var(--color-foreg);
+    }
+    &--tertiary {
+      --button-color: var(--color-fg3);
+    }
+    &--danger {
+      --button-color: var(--color-danger);
+    }
+    // Specific
+    &--header {
+      --button-color: var(--color-foreg);
+    }
+    &--sidebar {
+      --button-color: var(--color-fg2);
+    }
+    &--theming {
+      @apply shadow-xl border-1;
+      @apply bg-backg border-foreg text-foreg;
+
+      &:hover {
+        @apply bg-foreg border-backg text-backg;
+      }
+    }
+
+    // Styles
+    &--solid {
+      @apply bg-[var(--button-color)] text-[var(--text-color)];
+      @apply border-[var(--button-color)];
+      &:hover {
+        @apply bg-[var(--button-color-hover)];
+      }
+    }
+    &--outline {
+      @apply bg-transparent  text-[var(--button-color)];
+      @apply border-[var(--button-color)];
+      &:hover {
+        @apply bg-[var(--button-color)]/10;
+      }
+    }
+    &--ghost {
+      @apply bg-transparent border-transparent text-[var(--button-color)];
+      &:hover {
+        @apply bg-[var(--color-foreg)]/10;
+      }
+    }
+
+    // Sizes
+    &-2xs {
+      @apply h-5 rounded-sm; //h20
+    }
+    &-xs {
+      @apply h-5 px-2 text-sm rounded-sm; //h20
+    }
+    &-sm {
+      @apply h-6 px-2 text-sm rounded-sm; //h24
+    }
+    &-md {
+      @apply h-7 px-2 text-sm rounded-sm; //h28
+    }
+    &-lg {
+      @apply h-8 px-3 text-sm rounded-md; //h32
+    }
+    &-theming {
+      @apply h-fit  rounded-full;
+    }
+  }
+
+  .iconButton {
+    @apply relative p-0 aspect-square;
+    @apply flex items-center;
+    // @apply rounded-sm;
+    @apply [&>span]:leading-[100%];
+
+    &__bubble {
+      @apply absolute top-0 right-0;
+      @apply p-[1px] aspect-square shrink-0;
+      @apply inline-flex items-center justify-center;
+      @apply rounded-full pointer-events-none;
+      @apply text-[9px] text-white font-semibold;
+
+      &--notification {
+        @apply bg-danger;
+      }
+      &--new {
+        @apply bg-primary;
+        @apply outline-1 outline-white;
+      }
+
+      &_size {
+        &-sm {
+          @apply h-[8px];
+        }
+        &-md {
+          @apply h-[12px];
+        }
+      }
+    }
+  }
+}
