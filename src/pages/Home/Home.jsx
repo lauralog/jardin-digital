@@ -4,7 +4,7 @@ import { useRef } from 'react';
 //COMPONENTES
 import FollajePad from '@/components/flowers/FollajePad';
 import ArpegioGrupo from '@/components/flowers/ArpegioGrupo';
-import CactusBateria from '@/components/flowers/CactusBateria';
+// import CactusBateria from '@/components/flowers/CactusBateria';
 import FlowerTest from '@/components/flowers/FlowerTest';
 import Button from '@/components/ui/Button/Button';
 
@@ -51,7 +51,7 @@ function Home() {
       </Button>
       <FollajePad />
       <ArpegioGrupo />
-      <CactusBateria />
+      {/* <CactusBateria /> */}
 
       <FlowerTest></FlowerTest>
     </section>

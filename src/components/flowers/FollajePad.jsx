@@ -42,7 +42,7 @@ const FollajePad = () => {
       Tone.Synth,
       {
         oscillator: {
-          type: "sine",
+          type: "triangle",
         },
         envelope: {
           attack: 1.5,
