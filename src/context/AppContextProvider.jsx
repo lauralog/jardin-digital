@@ -20,6 +20,17 @@ export const AppContextProvider = ({ children }) => {
             "numNotas": 3, // se permiten 3, 4 o 5;
             "octava": 4,// se permite 4 o 5
             "velocidad": 16, //múltiplos de 2
+        },
+        "bateria": {
+            "bombo":{
+                "numNotas": 3, // tengo que pensarlo
+            },
+            "caja":{
+                "numNotas": "halfime", //se permite "halftime" (solo en 3er pulso), "normal" (en 2o y 4o pulso) y "contras" (la contra de todos los pulsos)
+            },
+            "charles":{
+                "numNotas": 8, //se permite 8 (a corcheas), 4 (negras) y 16 (semis)
+            }
         }
     });
     const value = { bpm, setBpm, tonica, setTonica, modo, setModo, escala, ruedaArmonica, setRuedaArmonica, propsInstrumentos, setPropsInstrumentos };
