@@ -1,15 +1,32 @@
+//GENERALES
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 
-import FlorEmoji from '@/components/flowers/FlorEmoji';
+//COMPONENTES
+import FollajePad from '@/components/flowers/FollajePad';
+import ArpegioGrupo from '@/components/flowers/ArpegioGrupo';
 import FlowerTest from '@/components/flowers/FlowerTest';
 import Button from '@/components/ui/Button/Button';
 
+//VISUALES
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP);
+
+//MUSICA
+import * as Tone from 'tone';
+
 
 function Home() {
   const container = useRef(null);
+
+
+  function startStop() {
+    if (Tone.Transport.state !== "started") {
+      Tone.Transport.start();
+    } else {
+      Tone.Transport.pause();
+    }
+  }
 
   // Animación del texto de título
   useGSAP(
@@ -28,10 +45,11 @@ function Home() {
     <section ref={container}>
       <h1 className="home-title">Jardín digital</h1>
       <p>React, Vite, Sass, Tailwind y GSAP funcionando.</p>
-      <Button variant="primary" style="solid" className="bg-frigio-accent">
-        Botón de prueba no hace nada para probar tb las variables de color con tw
+      <Button variant="primary" style="solid" className="bg-frigio-accent" onClick={()=>{startStop()}}>
+        Botón que laura había hecho de prueba y ahora sirve para empezar la música
       </Button>
-      <FlorEmoji />
+      <FollajePad />
+      <ArpegioGrupo />
 
       <FlowerTest></FlowerTest>
     </section>
