@@ -46,19 +46,32 @@ const FollajePad = () => {
         },
         envelope: {
           attack: 1.5,
-          decay: 0.5,
+          decay: 1.5,
           sustain: 0.8,
-          release: 3,
+          release: 10,
         },
       }
     ).toDestination();
+    synthPad.volume.value = -25;
 
-    synthPad.volume.value = -10;
+    const chorus = new Tone.Chorus({
+      frequency: .3,
+      delayTime: 3.5,
+      depth: 0.7,
+      wet: 0.5,
+      type: "sine",
+      spread: 180
+    }).start();
+
+    synthPad.connect(chorus);
+    chorus.toDestination();
+
 
     synthRef.current = synthPad;
 
     return () => {
       synthPad.dispose();
+      chorus.dispose();
       synthRef.current = null;
     };
   }, []);
@@ -67,7 +80,6 @@ const FollajePad = () => {
   // este otro useEffect lo actualiza si cambia el BPM o los acordes
   useEffect(() => {
     if (!synthRef.current || chords.length === 0) return;
-
     Tone.Transport.bpm.value = bpm;
 
     let chordIndex = 0;
@@ -77,7 +89,7 @@ const FollajePad = () => {
 
       synthRef.current?.triggerAttackRelease(
         chord,
-        "1m",
+        "2n",
         time
       );
 
@@ -96,20 +108,16 @@ const FollajePad = () => {
 
   }, [bpm, chords]);
 
-
-
-  
-  
   const start = async () => {
     await Tone.start();
-    
+
     loopRef.current?.start(0);
   };
-  
+
   const stop = () => {
     loopRef.current?.stop();
   };
-  
+
   const cambiarNumNotas = () => {
     if (propsInstrumentos.pad.numNotas == 3) {
       setPropsInstrumentos({
@@ -137,7 +145,7 @@ const FollajePad = () => {
       })
     }
   };
-  
+
   const cambiarOctava = () => {
     if (propsInstrumentos.pad.octava == 3) {
       setPropsInstrumentos({
@@ -165,12 +173,12 @@ const FollajePad = () => {
       })
     }
   };
-  
-  
+
+
   //****************************************************************************************************
   //*********************************************   GSAP   *********************************************
   //****************************************************************************************************
-  
+
 
   const container = useRef(null);
   // Los selectores de GSAP solo buscan dentro de este botón
@@ -184,7 +192,7 @@ const FollajePad = () => {
 
     await start();
   };
-  
+
   return (
     <div className='flex gap-4'>
       <button ref={container} type="button" onClick={handleClick} className="cursor-pointer">

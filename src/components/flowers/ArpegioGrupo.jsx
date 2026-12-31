@@ -54,21 +54,30 @@ const ArpegioGrupo = () => {
     );
 
     const lowpass = new Tone.Filter({
-      frequency: 1500,
+      frequency: 1700,
       type: "lowpass",
       rolloff: -24,
       Q: 1
     });
 
-    synth.connect(lowpass);
-    lowpass.toDestination();
+    const delay = new Tone.FeedbackDelay({
+      delayTime: "8n.",  
+      feedback: 0.3,
+      wet: .5    
+    }).toDestination();
 
-    synth.volume.value = -10;
+    synth.connect(lowpass);
+    lowpass.connect(delay);
+    delay.toDestination();
+
+    synth.volume.value = -20;
 
     synthRef.current = synth;
 
     return () => {
       synth.dispose();
+      lowpass.dispose();
+      delay.dispose
       synthRef.current = null;
     };
   }, []);

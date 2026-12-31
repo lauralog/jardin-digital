@@ -23,7 +23,8 @@ export const AppContextProvider = ({ children }) => {
         },
         "bateria": {
             "bombo":{
-                "numNotas": 3, // tengo que pensarlo
+                "patron": "4", //4 (bombo a negras) o 2 (bombo en el 1 y la contra del 2)
+                "spice": 100,
             },
             "caja":{
                 "numNotas": "halfime", //se permite "halftime" (solo en 3er pulso), "normal" (en 2o y 4o pulso) y "contras" (la contra de todos los pulsos)
